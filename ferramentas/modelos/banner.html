@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      #banner {
+        width: 1600px;
+        height: 760px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(70% 90% at 95% 10%, rgba(76, 195, 138, 0.28) 0%, transparent 60%),
+          var(--raiz);
+        color: var(--nevoa);
+        display: grid;
+        grid-template-columns: 640px 1fr;
+        align-items: center;
+        padding: 0 0 0 96px;
+      }
+      .texto {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .texto img {
+        height: 84px;
+        width: auto;
+        align-self: flex-start;
+        margin-left: -24px;
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--titulo);
+        font-weight: 800;
+        font-size: 76px;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--polen);
+      }
+      .selos {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .selos span {
+        padding: 8px 16px;
+        border-radius: 99px;
+        border: 1px solid rgba(241, 245, 240, 0.25);
+        font-size: 17px;
+        font-weight: 600;
+        color: rgba(241, 245, 240, 0.85);
+      }
+      .celulares {
+        position: relative;
+        height: 100%;
+      }
+      .celular {
+        position: absolute;
+        width: 300px;
+        border-radius: 42px;
+        padding: 10px;
+        background: #07140e;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+      .celular img {
+        display: block;
+        width: 100%;
+        border-radius: 33px;
+      }
+      .c1 {
+        left: 20px;
+        top: 150px;
+        transform: rotate(-6deg);
+      }
+      .c2 {
+        left: 290px;
+        top: 70px;
+        z-index: 2;
+      }
+      .c3 {
+        left: 560px;
+        top: 150px;
+        transform: rotate(6deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="banner">
+      <div class="texto">
+        <img src="/public/imagens/marca/logo-horizontal-claro.png" alt="Brota" />
+        <h1>Seus hábitos, <em>crescendo</em> como plantas.</h1>
+        <div class="selos">
+          <span>Ionic 8</span><span>React 18</span><span>Capacitor</span><span>Android + Web</span>
+        </div>
+      </div>
+      <div class="celulares">
+        <div class="celular c1"><img src="/docs/imagens/capturas/03-detalhe.png" alt="" /></div>
+        <div class="celular c2"><img src="/docs/imagens/capturas/02-jardim.png" alt="" /></div>
+        <div class="celular c3"><img src="/docs/imagens/capturas/06-estatisticas.png" alt="" /></div>
+      </div>
+    </div>
+  </body>
+</html>

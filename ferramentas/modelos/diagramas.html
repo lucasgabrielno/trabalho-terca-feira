@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .diagrama {
+        display: inline-block;
+        padding: 36px 40px;
+        background: #ffffff;
+        border-radius: 0;
+      }
+      .diagrama svg {
+        display: block;
+      }
+    </style>
+    <script src="/node_modules/mermaid/dist/mermaid.min.js"></script>
+  </head>
+  <body>
+    <div id="alvo"></div>
+    <script>
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        fontFamily: 'Figtree, sans-serif',
+        themeVariables: {
+          fontFamily: 'Figtree, sans-serif',
+          fontSize: '17px',
+          primaryColor: '#FFFFFF',
+          primaryBorderColor: '#1E7A4F',
+          primaryTextColor: '#12241B',
+          lineColor: '#56695E',
+          secondaryColor: '#CDEBD6',
+          tertiaryColor: '#F1F5F0',
+          clusterBkg: '#F1F5F0',
+          clusterBorder: '#DDE6DE',
+          edgeLabelBackground: '#FFFFFF',
+          actorBkg: '#0F2A1F',
+          actorTextColor: '#F1F5F0',
+          actorBorder: '#0F2A1F',
+          actorLineColor: '#94A89B',
+          signalColor: '#12241B',
+          signalTextColor: '#12241B',
+          noteBkgColor: '#FFF6DD',
+          noteBorderColor: '#C9952A',
+          noteTextColor: '#12241B',
+          sequenceNumberColor: '#0F2A1F',
+        },
+        flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 46, htmlLabels: true },
+        sequence: { mirrorActors: false, actorMargin: 60, messageFontSize: 16, noteFontSize: 15 },
+      });
+
+      // Chamado pelo script ferramentas/gerar-imagens.mjs
+      window.renderizar = async (nome) => {
+        await document.fonts.load('600 16px Figtree');
+        await document.fonts.load('400 16px Figtree');
+        const fonte = await (await fetch(`diagramas/${nome}.mmd`)).text();
+        const { svg } = await mermaid.render(`d-${nome}`, fonte);
+        document.getElementById('alvo').innerHTML = `<div class="diagrama" id="pronto">${svg}</div>`;
+      };
+    </script>
+  </body>
+</html>

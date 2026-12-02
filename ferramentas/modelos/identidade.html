@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding: 24px 32px;
+      }
+      .logo img {
+        width: 120px;
+        height: 120px;
+      }
+      .logo span {
+        font-family: var(--titulo);
+        font-weight: 800;
+        font-size: 104px;
+        letter-spacing: -0.045em;
+        line-height: 1;
+        padding-bottom: 10px;
+      }
+      #logo-horizontal span {
+        color: var(--raiz);
+      }
+      #logo-horizontal-claro span {
+        color: var(--nevoa);
+      }
+
+      /* ---- Paleta ---- */
+      #paleta {
+        width: 1200px;
+        padding: 48px;
+        background: var(--nevoa);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .cabeca {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .cabeca h1 {
+        margin: 0;
+        font-family: var(--titulo);
+        font-weight: 800;
+        font-size: 44px;
+        letter-spacing: -0.03em;
+      }
+      .cabeca p {
+        margin: 0;
+        color: var(--suave);
+        font-size: 18px;
+      }
+      .cores {
+        display: grid;
+        grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr;
+        gap: 14px;
+      }
+      .cor {
+        border-radius: 22px;
+        height: 300px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 4px;
+        border: 1px solid rgba(15, 42, 31, 0.08);
+      }
+      .cor b {
+        font-family: var(--titulo);
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .cor code {
+        font-family: 'Consolas', monospace;
+        font-size: 15px;
+        opacity: 0.8;
+      }
+      .cor small {
+        font-size: 14px;
+        opacity: 0.85;
+      }
+      .vasos {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+      }
+      .vaso {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid var(--linha);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .vaso i {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px 8px 12px 12px;
+      }
+
+      /* ---- Tipografia ---- */
+      #tipografia {
+        width: 1200px;
+        padding: 48px;
+        background: #fff;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .fonte {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .fonte .rotulo {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--clorofila);
+      }
+      .fonte .aa {
+        font-size: 180px;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+      }
+      .fonte h2 {
+        margin: 0;
+        font-size: 30px;
+      }
+      .fonte p {
+        margin: 0;
+        color: var(--suave);
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      .escala {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: baseline;
+        gap: 36px;
+        padding-top: 28px;
+        border-top: 1px solid var(--linha);
+        flex-wrap: wrap;
+      }
+      .escala div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .escala small {
+        font-size: 13px;
+        color: var(--suave);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quadro">
+      <div id="logo-horizontal" class="logo">
+        <img src="/public/imagens/marca/logo-simbolo.svg" alt="" />
+        <span>brota</span>
+      </div>
+    </div>
+    <br />
+    <div class="quadro">
+      <div id="logo-horizontal-claro" class="logo">
+        <img src="/public/imagens/marca/logo-simbolo.svg" alt="" />
+        <span>brota</span>
+      </div>
+    </div>
+
+    <div id="paleta">
+      <div class="cabeca">
+        <h1>Paleta do Brota</h1>
+        <p>Um viveiro de bolso: raiz, clorofila e um ponto de pólen.</p>
+      </div>
+      <div class="cores">
+        <div class="cor" style="background: #0f2a1f; color: #f1f5f0">
+          <b>Raiz</b><code>#0F2A1F</code><small>Faixas escuras, ícone, texto forte</small>
+        </div>
+        <div class="cor" style="background: #1e7a4f; color: #fff">
+          <b>Clorofila</b><code>#1E7A4F</code><small>Ações e botões principais</small>
+        </div>
+        <div class="cor" style="background: #f2c14e; color: #0f2a1f">
+          <b>Pólen</b><code>#F2C14E</code><small>Único destaque</small>
+        </div>
+        <div class="cor" style="background: #cdebd6; color: #0f2a1f">
+          <b>Seiva</b><code>#CDEBD6</code><small>Fundos suaves</small>
+        </div>
+        <div class="cor" style="background: #f1f5f0; color: #0f2a1f">
+          <b>Névoa</b><code>#F1F5F0</code><small>Fundo do app</small>
+        </div>
+      </div>
+      <div class="vasos">
+        <div class="vaso"><i style="background: linear-gradient(#2e9e62 45%, #1e7a4f 45%)"></i>Clorofila</div>
+        <div class="vaso"><i style="background: linear-gradient(#f2c14e 45%, #c9952a 45%)"></i>Pólen</div>
+        <div class="vaso"><i style="background: linear-gradient(#d04b83 45%, #a1305f 45%)"></i>Amora</div>
+        <div class="vaso"><i style="background: linear-gradient(#3c93d6 45%, #22689f 45%)"></i>Lago</div>
+        <div class="vaso"><i style="background: linear-gradient(#e07a5f 45%, #b5553c 45%)"></i>Argila</div>
+        <div class="vaso"><i style="background: linear-gradient(#8e78db 45%, #6550b0 45%)"></i>Lavanda</div>
+      </div>
+    </div>
+
+    <div id="tipografia">
+      <div class="fonte">
+        <span class="rotulo">Títulos e números</span>
+        <span class="aa" style="font-family: var(--titulo); font-weight: 800">Aa</span>
+        <h2 style="font-family: var(--titulo); font-weight: 800; letter-spacing: -0.02em">Bricolage Grotesque</h2>
+        <p>Pesos 600, 700 e 800. Letras com personalidade e um leve ar artesanal, como etiquetas de viveiro.</p>
+      </div>
+      <div class="fonte">
+        <span class="rotulo">Textos e interface</span>
+        <span class="aa" style="font-family: var(--corpo); font-weight: 600">Aa</span>
+        <h2 style="font-family: var(--corpo); font-weight: 700">Figtree</h2>
+        <p>Pesos 400 a 700. Clara em tamanhos pequenos, com números tabulares para sequências e contagens.</p>
+      </div>
+      <div class="escala">
+        <div><small>Saudação · 34px</small><span style="font-family: var(--titulo); font-weight: 800; font-size: 34px; letter-spacing: -0.035em">Bom dia, Ana.</span></div>
+        <div><small>Seção · 18px</small><span style="font-family: var(--titulo); font-weight: 700; font-size: 18px">Para regar hoje</span></div>
+        <div><small>Texto · 15px</small><span style="font-size: 15px">Faltam 2 plantas para regar hoje.</span></div>
+        <div><small>Rótulo · 11px</small><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave)">Sequência</span></div>
+      </div>
+    </div>
+  </body>
+</html>

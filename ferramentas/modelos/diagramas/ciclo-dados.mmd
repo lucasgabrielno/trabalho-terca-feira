@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  actor U as Você
+  participant T as Tela (React)
+  participant C as JardimContexto
+  participant P as Preferences
+
+  Note over C,P: Ao abrir o app
+  C->>P: get brota.habitos e brota.perfil
+  P-->>C: JSON salvo (ou vazio)
+  C-->>T: carregado = true, mostra as rotas
+
+  Note over U,T: No dia a dia
+  U->>T: toca em REGAR
+  T->>C: regarHoje(id)
+  C->>C: redutor REGAR_HOJE altera o estado
+  C-->>T: novo estado, a tela re-renderiza
+  C->>P: useEffect salva brota.habitos

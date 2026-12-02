@@ -1,0 +1,55 @@
+/* Base dos modelos de imagem: fontes da marca servidas do node_modules. */
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 400;
+  src: url('/node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 600;
+  src: url('/node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 700;
+  src: url('/node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 700;
+  src: url('/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 800;
+  src: url('/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
+}
+
+:root {
+  --raiz: #0f2a1f;
+  --clorofila: #1e7a4f;
+  --folha: #2e9e62;
+  --seiva: #cdebd6;
+  --polen: #f2c14e;
+  --nevoa: #f1f5f0;
+  --texto: #12241b;
+  --suave: #56695e;
+  --linha: #dde6de;
+  --titulo: 'Bricolage Grotesque', sans-serif;
+  --corpo: 'Figtree', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--corpo);
+  color: var(--texto);
+  background: transparent;
+}
+
+.quadro {
+  display: inline-block;
+}

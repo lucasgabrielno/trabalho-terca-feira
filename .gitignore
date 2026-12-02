@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Claude Code (configurações locais)
+.claude/settings.local.json

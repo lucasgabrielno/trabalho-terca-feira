@@ -1,0 +1,61 @@
+.anel {
+  position: relative;
+  flex: none;
+}
+
+.anel__trilha {
+  fill: none;
+  stroke: rgba(241, 245, 240, 0.14);
+  stroke-width: 9;
+}
+
+.anel__valor {
+  fill: none;
+  stroke: var(--brota-polen);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.anel--completo .anel__valor {
+  stroke: #4cc38a;
+}
+
+.anel__centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f1f5f0;
+}
+
+.anel__numero {
+  font-family: var(--brota-fonte-titulo);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.anel__numero small {
+  font-size: 0.55em;
+  opacity: 0.65;
+  font-weight: 600;
+}
+
+.anel__legenda {
+  margin-top: 4px;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anel__valor {
+    transition: none;
+  }
+}

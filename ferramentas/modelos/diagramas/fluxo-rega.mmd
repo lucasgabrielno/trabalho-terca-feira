@@ -1,0 +1,23 @@
+flowchart TD
+  A([Toque em REGAR]):::inicio --> B{Hoje é um dia<br/>programado?}:::decisao
+  B -- não --> C[Botão mostra FOLGA<br/>e fica desativado]:::neutro
+  B -- sim --> D{Já foi regado<br/>hoje?}:::decisao
+  D -- sim --> E[Remove a data de hoje<br/><i>desfaz a rega</i>]:::acao
+  D -- não --> F[Adiciona a data de hoje<br/>na lista de regas]:::acao
+  E --> G[Recalcula a planta]:::tela
+  F --> G
+  G --> H[Total de regas<br/>define o estágio]:::regra
+  G --> I[Dias programados seguidos<br/>definem a sequência]:::regra
+  G --> K[Faltou no último dia<br/>programado? fica com sede]:::regra
+  H --> L[(Salva no aparelho<br/>Capacitor Preferences)]:::dado
+  I --> L
+  K --> L
+  L --> M([Tela atualiza sozinha]):::inicio
+
+  classDef inicio fill:#0F2A1F,stroke:#0F2A1F,color:#F1F5F0
+  classDef decisao fill:#F2C14E,stroke:#C9952A,color:#0F2A1F
+  classDef tela fill:#FFFFFF,stroke:#1E7A4F,stroke-width:2px,color:#12241B
+  classDef acao fill:#CDEBD6,stroke:#1E7A4F,stroke-width:2px,color:#0F2A1F
+  classDef regra fill:#FFFFFF,stroke:#56695E,stroke-dasharray:5 4,color:#12241B
+  classDef neutro fill:#F1F5F0,stroke:#DDE6DE,color:#56695E
+  classDef dado fill:#1E7A4F,stroke:#0F2A1F,color:#FFFFFF

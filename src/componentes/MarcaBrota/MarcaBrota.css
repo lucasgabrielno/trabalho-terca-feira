@@ -1,0 +1,20 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.marca__nome {
+  font-family: var(--brota-fonte-titulo);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.marca--escuro .marca__nome {
+  color: var(--brota-texto);
+}
+
+.marca--claro .marca__nome {
+  color: #f1f5f0;
+}

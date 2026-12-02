@@ -1,0 +1,38 @@
+.planta {
+  display: block;
+  overflow: visible;
+}
+
+.planta__folhagem {
+  transform-box: view-box;
+  transform-origin: 60px 97px;
+  transition: transform 0.4s ease;
+}
+
+.planta--animada .planta__folhagem {
+  animation: planta-balanco 4.5s ease-in-out infinite;
+}
+
+.planta--sede .planta__folhagem {
+  transform: rotate(7deg);
+}
+
+.planta--sede.planta--animada .planta__folhagem {
+  animation: none;
+}
+
+@keyframes planta-balanco {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planta--animada .planta__folhagem {
+    animation: none;
+  }
+}

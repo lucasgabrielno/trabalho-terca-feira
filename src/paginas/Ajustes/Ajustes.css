@@ -1,0 +1,68 @@
+.ajustes {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.ajustes ion-list {
+  border: 1px solid var(--brota-linha);
+}
+
+.ajustes ion-list-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brota-texto-suave);
+}
+
+.ajustes__ciclo {
+  margin: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ciclo {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 16px 8px 12px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+  background: var(--brota-superficie);
+  border: 1px solid var(--brota-linha);
+  border-radius: var(--brota-raio);
+}
+
+.ciclo li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.ciclo strong {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ciclo span {
+  font-size: 0.64rem;
+  color: var(--brota-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.ajustes__rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  font-size: 0.78rem;
+  color: var(--brota-texto-suave);
+  text-align: center;
+}

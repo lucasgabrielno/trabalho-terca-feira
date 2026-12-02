@@ -1,0 +1,149 @@
+/* Estilos globais e classes reutilizadas pelas páginas. */
+
+body {
+  font-family: var(--brota-fonte-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+ion-title,
+ion-title.title-large {
+  font-family: var(--brota-fonte-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+ion-toolbar {
+  --border-width: 0 !important;
+}
+
+ion-tab-button {
+  --color: var(--ion-tab-bar-color);
+  --color-selected: var(--ion-tab-bar-color-selected);
+  font-weight: 600;
+}
+
+ion-button {
+  font-family: var(--brota-fonte-texto);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  --border-radius: 14px;
+}
+
+/* ---------- Estrutura das páginas ---------- */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 16px 40px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.secao__titulo {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--brota-fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.secao__titulo small {
+  font-family: var(--brota-fonte-texto);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brota-texto-suave);
+}
+
+.rotulo-campo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brota-texto-suave);
+}
+
+.texto-ajuda {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--brota-texto-suave);
+}
+
+.texto-erro {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brota-perigo);
+}
+
+.grade-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lista-cartoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.painel {
+  background: var(--brota-superficie);
+  border: 1px solid var(--brota-linha);
+  border-radius: var(--brota-raio);
+  padding: 16px;
+}
+
+/* Campo de texto com a cara do Brota.
+ * A borda é desenhada aqui porque o modo iOS do Ionic ignora fill="outline". */
+.campo {
+  --color: var(--brota-texto);
+  --placeholder-color: var(--brota-texto-suave);
+  --placeholder-opacity: 1;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --highlight-color-focused: var(--brota-clorofila);
+  --border-width: 0;
+  min-height: 52px;
+  padding-inline: 14px;
+  background: var(--brota-superficie);
+  border: 1.5px solid var(--brota-linha);
+  border-radius: 14px;
+  font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.campo.has-focus {
+  border-color: var(--brota-clorofila);
+}
+
+/* O ion-input do iOS zera o padding do host com regras de escopo próprias:
+ * o espaçamento vai nas partes internas. */
+ion-input.campo {
+  padding-inline: 0 !important;
+}
+
+ion-input.campo .native-wrapper,
+ion-input.campo .input-bottom {
+  padding-inline: 14px !important;
+}
+
+.campo .input-bottom,
+.campo .textarea-bottom {
+  border-top: 0 !important;
+  padding-bottom: 8px;
+}

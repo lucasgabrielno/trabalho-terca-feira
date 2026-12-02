@@ -1,0 +1,35 @@
+flowchart TD
+  subgraph UI [" 1 · Interface "]
+    direction LR
+    P[paginas/<br/><i>6 telas</i>]:::tela --> C[componentes/<br/><i>peças reutilizáveis</i>]:::tela
+  end
+
+  subgraph EST [" 2 · Estado "]
+    direction LR
+    H[hooks/<br/>useJardim · useInfoPlanta]:::acao --> X[contexto/JardimContexto<br/>useReducer + useEffect]:::acao
+  end
+
+  subgraph REG [" 3 · Regras de negócio "]
+    direction LR
+    U[utilitarios/<br/>crescimento · datas]:::regra --> K[constantes/<br/>estágios · cores · ícones]:::regra
+  end
+
+  subgraph DAD [" 4 · Dados "]
+    direction LR
+    S[servicos/habitosServico]:::dado --> A[servicos/armazenamento]:::dado --> PR[(Capacitor<br/>Preferences)]:::fim
+  end
+
+  P --> H
+  C --> H
+  H --> U
+  X --> U
+  X --> S
+  PR -. no navegador .-> LS[(localStorage)]:::neutro
+  PR -. no Android .-> SP[(SharedPreferences)]:::neutro
+
+  classDef tela fill:#FFFFFF,stroke:#1E7A4F,stroke-width:2px,color:#12241B
+  classDef acao fill:#CDEBD6,stroke:#1E7A4F,stroke-width:2px,color:#0F2A1F
+  classDef regra fill:#FFF6DD,stroke:#C9952A,stroke-width:2px,color:#0F2A1F
+  classDef dado fill:#1E7A4F,stroke:#0F2A1F,color:#FFFFFF
+  classDef fim fill:#0F2A1F,stroke:#0F2A1F,color:#F1F5F0
+  classDef neutro fill:#F1F5F0,stroke:#DDE6DE,color:#56695E

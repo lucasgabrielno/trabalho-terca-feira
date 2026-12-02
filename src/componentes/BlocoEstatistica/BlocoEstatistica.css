@@ -1,0 +1,39 @@
+.bloco-estatistica {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--brota-raio-p);
+  background: var(--brota-superficie);
+  border: 1px solid var(--brota-linha);
+  min-width: 0;
+}
+
+.bloco-estatistica__rotulo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brota-texto-suave);
+}
+
+.bloco-estatistica__valor {
+  font-family: var(--brota-fonte-titulo);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brota-texto);
+}
+
+.bloco-estatistica__valor small {
+  font-size: 0.5em;
+  font-weight: 600;
+  margin-left: 4px;
+  color: var(--brota-texto-suave);
+  letter-spacing: 0;
+}

@@ -1,0 +1,27 @@
+flowchart TD
+  A([Abrir o Brota]):::inicio --> B{Já passou pelas<br/>boas-vindas?}:::decisao
+  B -- não --> C[Boas-vindas<br/><i>nome + como funciona</i>]:::tela
+  B -- sim --> J
+  C -- Começar meu jardim --> J
+  C -- Explorar com exemplo --> J
+
+  subgraph ABAS [" Barra de abas "]
+    direction LR
+    J[Jardim]:::aba
+    E[Estatísticas]:::aba
+    S[Ajustes]:::aba
+  end
+
+  J -- toque no cartão --> D[Detalhe da planta]:::tela
+  J -- botão + --> N[Plantar hábito]:::tela
+  E -- toque no ranking --> D
+  D -- Editar --> F[Editar hábito]:::tela
+  N -- Plantar --> J
+  F -- Salvar --> D
+  D -- Arrancar planta --> J
+  S -- Apagar todos os dados --> C
+
+  classDef inicio fill:#0F2A1F,stroke:#0F2A1F,color:#F1F5F0
+  classDef decisao fill:#F2C14E,stroke:#C9952A,color:#0F2A1F
+  classDef tela fill:#FFFFFF,stroke:#1E7A4F,stroke-width:2px,color:#12241B
+  classDef aba fill:#CDEBD6,stroke:#1E7A4F,stroke-width:2px,color:#0F2A1F

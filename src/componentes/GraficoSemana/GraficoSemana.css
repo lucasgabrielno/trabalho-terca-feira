@@ -1,0 +1,68 @@
+.grafico-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.grafico-semana__coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grafico-semana__valor {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brota-texto);
+}
+
+.grafico-semana__valor small {
+  font-weight: 500;
+  color: var(--brota-texto-suave);
+}
+
+.grafico-semana__trilho {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.grafico-semana__programado {
+  width: 70%;
+  max-width: 30px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--brota-clorofila) 16%, transparent);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: 4px;
+}
+
+.grafico-semana__feito {
+  width: 100%;
+  background: var(--brota-clorofila);
+  border-radius: 8px;
+  transition: height 0.5s ease;
+}
+
+.grafico-semana__coluna.hoje .grafico-semana__feito {
+  background: var(--brota-polen);
+}
+
+.grafico-semana__dia {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brota-texto-suave);
+}
+
+.grafico-semana__coluna.hoje .grafico-semana__dia {
+  color: var(--brota-texto);
+}

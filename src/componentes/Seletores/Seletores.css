@@ -1,0 +1,110 @@
+/* ---------- Dias da semana ---------- */
+.seletor-dias {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seletor-dias__semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.seletor-dias__dia {
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1.5px solid var(--brota-linha);
+  background: var(--brota-superficie);
+  color: var(--brota-texto-suave);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seletor-dias__dia.ativo {
+  background: var(--brota-clorofila);
+  border-color: var(--brota-clorofila);
+  color: var(--brota-sobre-clorofila);
+}
+
+.seletor-dias__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pilula {
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--brota-linha);
+  background: transparent;
+  color: var(--brota-texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pilula.ativo {
+  border-color: var(--brota-clorofila);
+  color: var(--brota-clorofila);
+  background: color-mix(in srgb, var(--brota-clorofila) 10%, transparent);
+}
+
+/* ---------- Cor ---------- */
+.seletor-cor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.seletor-cor__opcao {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px 10px 16px 16px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--brota-superficie);
+}
+
+.seletor-cor__opcao.ativo {
+  box-shadow:
+    0 0 0 3px var(--brota-superficie),
+    0 0 0 5px var(--brota-texto);
+}
+
+/* ---------- Ícone ---------- */
+.seletor-icone {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.seletor-icone__opcao {
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1.5px solid var(--brota-linha);
+  background: var(--brota-superficie);
+  color: var(--brota-texto-suave);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.seletor-icone__opcao.ativo {
+  border-color: var(--brota-clorofila);
+  color: var(--brota-clorofila);
+  background: color-mix(in srgb, var(--brota-clorofila) 10%, transparent);
+}
+
+.seletor-dias__dia:focus-visible,
+.pilula:focus-visible,
+.seletor-cor__opcao:focus-visible,
+.seletor-icone__opcao:focus-visible {
+  outline: 3px solid var(--brota-polen);
+  outline-offset: 2px;
+}
