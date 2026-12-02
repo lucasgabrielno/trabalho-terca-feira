@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Guia do Brota</title>
+    <meta name="description" content="Guia visual do Brota: como usar, regras do jardim, telas, fluxogramas e identidade visual." />
+    <meta name="theme-color" content="#0F2A1F" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230F2A1F'/%3E%3Ccircle cx='372' cy='146' r='46' fill='%23F2C14E'/%3E%3Cpath d='M254 306 C190 306 140 268 126 198 C196 192 248 232 254 306 Z' fill='%232E9E62'/%3E%3Cpath d='M258 262 C262 186 316 134 398 128 C396 208 334 258 258 262 Z' fill='%234CC38A'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Conceito: caderno de viveiro. Índice fixo à esquerda (desktop), coluna de leitura à direita. */
+      :root {
+        --raiz: #0f2a1f;
+        --clorofila: #1e7a4f;
+        --folha: #2e9e62;
+        --polen: #f2c14e;
+        --seiva: #cdebd6;
+        --fundo: #f1f5f0;
+        --superficie: #ffffff;
+        --linha: #dde6de;
+        --texto: #12241b;
+        --suave: #56695e;
+        --destaque-texto: #1e7a4f;
+        --titulo: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+        --corpo: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+        --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #0b1611;
+          --superficie: #13221a;
+          --linha: #24392d;
+          --texto: #e4efe7;
+          --suave: #98ad9f;
+          --seiva: #1d3d2c;
+          --destaque-texto: #4cc38a;
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: var(--corpo);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: var(--destaque-texto); text-underline-offset: 3px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--polen); outline-offset: 3px; border-radius: 6px; }
+      code { font-family: var(--mono); font-size: 0.88em; background: var(--seiva); padding: 1px 6px; border-radius: 6px; }
+      h1, h2, h3 { font-family: var(--titulo); letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; margin: 0; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(60% 90% at 100% 0%, rgba(76, 195, 138, 0.25) 0%, transparent 60%),
+          var(--raiz);
+        color: #f1f5f0;
+      }
+      .hero__dentro {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 40px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 40px;
+        align-items: end;
+      }
+      .marca { display: inline-flex; align-items: center; gap: 12px; font-family: var(--titulo); font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: #f1f5f0; text-decoration: none; }
+      .hero__texto { padding-bottom: 64px; display: flex; flex-direction: column; gap: 22px; }
+      .hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin-top: 28px; }
+      .hero h1 em { font-style: normal; color: var(--polen); }
+      .hero p { margin: 0; font-size: 1.15rem; color: rgba(241, 245, 240, 0.78); max-width: 46ch; }
+      .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+      .botao { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+      .botao--polen { background: var(--polen); color: var(--raiz); }
+      .botao--contorno { border: 1.5px solid rgba(241, 245, 240, 0.35); color: #f1f5f0; }
+      .hero__celular { justify-self: center; width: min(320px, 100%); border-radius: 40px 40px 0 0; padding: 10px 10px 0; background: #07140e; box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.35); }
+      .hero__celular img { border-radius: 31px 31px 0 0; }
+
+      /* ---------- Layout com índice ---------- */
+      .corpo {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 56px max(20px, env(safe-area-inset-right)) 80px max(20px, env(safe-area-inset-left));
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 56px;
+      }
+      .indice { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+      .indice span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--suave); margin-bottom: 10px; }
+      .indice a { color: var(--texto); text-decoration: none; padding: 7px 12px; border-radius: 10px; font-weight: 500; font-size: 0.95rem; }
+      .indice a:hover { background: var(--seiva); }
+      main { min-width: 0; display: flex; flex-direction: column; gap: 88px; }
+      section { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 24px; }
+      .rotulo { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--destaque-texto); }
+      section > h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); font-weight: 800; }
+      .lead { margin: 0; font-size: 1.15rem; color: var(--suave); max-width: 62ch; }
+      .painel { background: var(--superficie); border: 1px solid var(--linha); border-radius: 22px; padding: 24px; }
+
+      /* ---------- Ideia ---------- */
+      .equacao { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-family: var(--titulo); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.03em; }
+      .equacao b { color: var(--polen); font-size: 1.3em; }
+      .estagios { padding: 8px; }
+      .regras-chave { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--linha); }
+      .regras-chave div { padding: 18px 20px 0 0; display: flex; flex-direction: column; gap: 4px; }
+      .regras-chave div + div { padding-left: 20px; border-left: 1px solid var(--linha); }
+      .regras-chave strong { font-family: var(--titulo); font-size: 1.2rem; }
+      .regras-chave span { color: var(--suave); font-size: 0.95rem; }
+
+      /* ---------- Passos ---------- */
+      .passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 48px; counter-reset: passo; }
+      .passo { counter-increment: passo; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: start; }
+      .passo:nth-child(even) { grid-template-columns: 260px minmax(0, 1fr); }
+      .passo:nth-child(even) .passo__texto { order: 2; }
+      .passo__texto { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+      .passo__texto::before { content: counter(passo, decimal-leading-zero); font-family: var(--titulo); font-weight: 800; font-size: 3.4rem; line-height: 1; color: var(--polen); letter-spacing: -0.04em; }
+      .passo h3 { font-size: 1.7rem; font-weight: 800; }
+      .passo p { margin: 0; color: var(--suave); }
+      .passo ul { margin: 0; padding-left: 20px; color: var(--suave); }
+      .passo li + li { margin-top: 4px; }
+      .tela { border-radius: 28px; border: 8px solid var(--raiz); background: var(--raiz); box-shadow: 0 20px 50px rgba(15, 42, 31, 0.18); }
+      .tela img { border-radius: 20px; }
+      .estados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+      .estado { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linha); text-align: center; font-size: 0.82rem; color: var(--suave); }
+      .estado i { width: 40px; height: 40px; border-radius: 50%; display: block; }
+      .estado b { color: var(--texto); font-size: 0.72rem; letter-spacing: 0.08em; }
+
+      /* ---------- Galeria ---------- */
+      .galeria-moldura { position: relative; }
+      .galeria { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; }
+      .galeria figure { flex: 0 0 220px; scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+      .galeria figcaption { font-size: 0.9rem; color: var(--suave); }
+      .galeria figcaption b { display: block; color: var(--texto); font-family: var(--titulo); font-size: 1.05rem; }
+      .galeria-controles { display: flex; gap: 8px; justify-content: flex-end; }
+      .galeria-controles button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--linha); background: var(--superficie); color: var(--texto); font-size: 1.2rem; cursor: pointer; }
+
+      /* ---------- Tabelas ---------- */
+      .tabela { overflow-x: auto; border: 1px solid var(--linha); border-radius: 18px; background: var(--superficie); }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      th, td { text-align: left; padding: 14px 18px; vertical-align: top; }
+      th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--suave); border-bottom: 1px solid var(--linha); }
+      tr + tr td { border-top: 1px solid var(--linha); }
+      td:first-child { font-weight: 700; white-space: nowrap; }
+      td.num { font-variant-numeric: tabular-nums; font-family: var(--titulo); font-weight: 800; }
+
+      /* ---------- Fluxogramas ---------- */
+      .fluxos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .fluxos figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+      .fluxos .painel { padding: 16px; background: #ffffff; }
+      .fluxos figcaption { font-size: 0.95rem; color: var(--suave); }
+      .fluxos figcaption b { color: var(--texto); }
+      .fluxos .largo { grid-column: 1 / -1; }
+
+      /* ---------- Dev ---------- */
+      pre { margin: 0; padding: 20px 22px; border-radius: 18px; background: var(--raiz); color: #cdebd6; font-family: var(--mono); font-size: 0.88rem; line-height: 1.7; overflow-x: auto; }
+      pre .c { color: #7f9a8a; }
+      pre .k { color: var(--polen); }
+      .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+      /* ---------- FAQ ---------- */
+      details { border-bottom: 1px solid var(--linha); padding: 16px 0; }
+      summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+      summary::after { content: '+'; font-family: var(--titulo); font-size: 1.4rem; line-height: 1; color: var(--destaque-texto); }
+      details[open] summary::after { content: '–'; }
+      details p { margin: 10px 0 0; color: var(--suave); max-width: 65ch; }
+
+      footer { border-top: 1px solid var(--linha); }
+      footer div { max-width: 1180px; margin: 0 auto; padding: 28px max(20px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; color: var(--suave); font-size: 0.9rem; }
+
+      /* ---------- Responsivo ---------- */
+      @media (max-width: 900px) {
+        .hero__dentro { grid-template-columns: 1fr; }
+        .hero__texto { padding-bottom: 8px; }
+        .hero__celular { width: min(280px, 80%); }
+        .corpo { grid-template-columns: 1fr; gap: 0; padding-top: 32px; }
+        .indice { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-bottom: 40px; }
+        .indice span { width: 100%; margin-bottom: 2px; }
+        .indice a { border: 1px solid var(--linha); font-size: 0.85rem; padding: 6px 12px; }
+        .passo, .passo:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+        .passo:nth-child(even) .passo__texto { order: 0; }
+        .tela { max-width: 260px; }
+        .regras-chave, .fluxos, .duas { grid-template-columns: 1fr; }
+        .regras-chave div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); padding-top: 16px; margin-top: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__dentro">
+        <div class="hero__texto">
+          <a class="marca" href="../">
+            <svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true">
+              <rect width="512" height="512" rx="116" fill="#163d2d" />
+              <circle cx="372" cy="146" r="46" fill="#F2C14E" />
+              <path d="M118 398 Q256 352 394 398" stroke="#2E9E62" stroke-width="26" fill="none" stroke-linecap="round" />
+              <path d="M256 384 C256 330 254 292 256 246" stroke="#CDEBD6" stroke-width="22" fill="none" stroke-linecap="round" />
+              <path d="M254 306 C190 306 140 268 126 198 C196 192 248 232 254 306 Z" fill="#2E9E62" />
+              <path d="M258 262 C262 186 316 134 398 128 C396 208 334 258 258 262 Z" fill="#4CC38A" />
+            </svg>
+            brota
+          </a>
+          <h1>Guia do <em>Brota</em>.</h1>
+          <p>Tudo que o app faz, como usar no dia a dia e como ele foi construído. Cada hábito vira uma planta: você rega nos dias escolhidos e ela cresce.</p>
+          <div class="acoes">
+            <a class="botao botao--polen" href="../">Abrir o app</a>
+            <a class="botao botao--contorno" href="https://github.com/lucasgabrielno/trabalho-terca-feira">Código no GitHub</a>
+          </div>
+        </div>
+        <div class="hero__celular"><img src="imagens/capturas/02-jardim.png" alt="Tela Jardim do Brota com cinco plantas" width="780" height="1688" /></div>
+      </div>
+    </header>
+
+    <div class="corpo">
+      <nav class="indice" aria-label="Seções do guia">
+        <span>Neste guia</span>
+        <a href="#ideia">A ideia</a>
+        <a href="#comecar">Primeiros passos</a>
+        <a href="#telas">As telas</a>
+        <a href="#regras">Regras do jardim</a>
+        <a href="#fluxos">Fluxogramas</a>
+        <a href="#identidade">Identidade visual</a>
+        <a href="#dev">Para desenvolvedores</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+
+      <main>
+        <section id="ideia">
+          <span class="rotulo">A ideia</span>
+          <h2>Um hábito é uma planta.</h2>
+          <div class="equacao"><span>1 hábito</span><b>=</b><span>1 vaso</span><b>·</b><span>1 rega</span><b>=</b><span>1 dia cumprido</span></div>
+          <div class="painel estagios"><img src="imagens/identidade/estagios-crescimento.png" alt="Os seis estágios: semente, broto, muda, arbusto, árvore e florida" width="1044" height="352" /></div>
+          <div class="regras-chave">
+            <div><strong>Cresce pelo total</strong><span>Cada rega soma. A planta nunca encolhe, mesmo se você falhar.</span></div>
+            <div><strong>Sequência pela regularidade</strong><span>Dias programados seguidos. Dias de folga não quebram a conta.</span></div>
+            <div><strong>Sede, não castigo</strong><span>Faltou num dia programado? Folhas amarelas até a próxima rega.</span></div>
+          </div>
+        </section>
+
+        <section id="comecar">
+          <span class="rotulo">Primeiros passos</span>
+          <h2>Do primeiro vaso à primeira flor.</h2>
+          <ol class="passos">
+            <li class="passo">
+              <div class="passo__texto">
+                <h3>Diga seu nome e escolha como começar</h3>
+                <p>Na primeira abertura o app pergunta como te chamar (opcional) e oferece dois caminhos.</p>
+                <ul>
+                  <li><b>Começar meu jardim</b>: jardim vazio, para os seus hábitos.</li>
+                  <li><b>Explorar com um jardim de exemplo</b>: 5 plantas com semanas de histórico, para conhecer tudo antes.</li>
+                </ul>
+              </div>
+              <div class="tela"><img src="imagens/capturas/01-boas-vindas.png" alt="Tela de boas-vindas" width="780" height="1688" loading="lazy" /></div>
+            </li>
+            <li class="passo">
+              <div class="passo__texto">
+                <h3>Plante um hábito</h3>
+                <p>No Jardim, toque no <b>+</b> verde. Dê um nome concreto (2 a 40 letras), escolha os dias da semana, um ícone e a cor do vaso. A prévia no topo mostra o resultado enquanto você preenche.</p>
+                <p>Atalhos de dias: <code>Todo dia</code>, <code>Dias úteis</code>, <code>Fim de semana</code>.</p>
+              </div>
+              <div class="tela"><img src="imagens/capturas/05-formulario.png" alt="Formulário de novo hábito" width="780" height="1688" loading="lazy" /></div>
+            </li>
+            <li class="passo">
+              <div class="passo__texto">
+                <h3>Regue nos dias programados</h3>
+                <p>O botão redondo de cada cartão mostra o estado pela forma, não só pela cor:</p>
+                <div class="estados">
+                  <div class="estado"><i style="border: 2px dashed #3c93d6"></i><b>REGAR</b>pendente</div>
+                  <div class="estado"><i style="background: #8e78db"></i><b>REGADO</b>toque desfaz</div>
+                  <div class="estado"><i style="background: var(--fundo); border: 2px solid var(--linha)"></i><b>FOLGA</b>hoje não</div>
+                </div>
+                <p>O anel amarelo no topo conta as regas de hoje e fica verde quando tudo foi feito.</p>
+              </div>
+              <div class="tela"><img src="imagens/capturas/02-jardim.png" alt="Tela Jardim" width="780" height="1688" loading="lazy" /></div>
+            </li>
+            <li class="passo">
+              <div class="passo__texto">
+                <h3>Acompanhe cada planta</h3>
+                <p>Toque no cartão para ver a planta grande, quantas regas faltam para o próximo estágio, sequência, recorde e o calendário das últimas 6 semanas.</p>
+                <ul>
+                  <li>Quadrado colorido: regado</li>
+                  <li>Vermelho: dia programado perdido</li>
+                  <li>Listrado: folga · Contorno: hoje, pendente</li>
+                </ul>
+              </div>
+              <div class="tela"><img src="imagens/capturas/04-detalhe-calendario.png" alt="Calendário de regas" width="780" height="1688" loading="lazy" /></div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="telas">
+          <span class="rotulo">As telas</span>
+          <h2>Seis telas, três abas.</h2>
+          <p class="lead">Jardim, Estatísticas e Ajustes ficam na barra inferior. Plantar, Detalhe e Editar abrem por cima, com botão de voltar.</p>
+          <div class="galeria-moldura">
+            <div class="galeria" id="galeria" tabindex="0" aria-label="Galeria de telas">
+              <figure><div class="tela"><img src="imagens/capturas/01-boas-vindas.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Boas-vindas</b>Só na primeira vez.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/02-jardim.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Jardim</b>O que regar hoje.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/03-detalhe.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Detalhe</b>Estágio, números e calendário.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/05-formulario.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Plantar / Editar</b>Nome, dias, ícone e cor.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/06-estatisticas.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Estatísticas</b>Conclusão, gráfico e ranking.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/08-ajustes.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Ajustes</b>Nome, tema, backup e dados.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/09-jardim-escuro.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Tema escuro</b>Mesmo layout, à noite.</figcaption></figure>
+              <figure><div class="tela"><img src="imagens/capturas/10-jardim-vazio.png" alt="" width="780" height="1688" loading="lazy" /></div><figcaption><b>Jardim vazio</b>Convite para o primeiro vaso.</figcaption></figure>
+            </div>
+            <div class="galeria-controles">
+              <button type="button" id="anterior" aria-label="Tela anterior">←</button>
+              <button type="button" id="proxima" aria-label="Próxima tela">→</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="regras">
+          <span class="rotulo">Regras do jardim</span>
+          <h2>O que o app calcula, e como.</h2>
+          <div class="tabela">
+            <table>
+              <thead><tr><th>Regra</th><th>Como funciona</th></tr></thead>
+              <tbody>
+                <tr><td>Quando posso regar</td><td>Só <b>hoje</b>, e só se hoje é um dos dias escolhidos. Não dá para marcar dias passados.</td></tr>
+                <tr><td>Desfazer</td><td>Tocar de novo em <b>REGADO</b> remove a rega de hoje.</td></tr>
+                <tr><td>Crescimento</td><td>Pelo total de regas, nunca diminui. Faltas não fazem a planta encolher.</td></tr>
+                <tr><td>Sequência</td><td>Dias programados seguidos com rega. Folgas são puladas. Hoje, ainda pendente, não quebra a conta.</td></tr>
+                <tr><td>Recorde</td><td>A maior sequência desde que a planta foi criada.</td></tr>
+                <tr><td>Com sede</td><td>O último dia programado antes de hoje ficou sem rega. Some ao regar.</td></tr>
+                <tr><td>Conclusão 7 dias</td><td>Regas feitas ÷ regas programadas nos últimos 7 dias, hoje incluído.</td></tr>
+                <tr><td>Editar hábito</td><td>Muda nome, dias, ícone e cor. As regas antigas ficam.</td></tr>
+                <tr><td>Seus dados</td><td>Só no aparelho, via <code>@capacitor/preferences</code>. Sem conta, sem servidor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tabela">
+            <table>
+              <thead><tr><th>Estágio</th><th>Regas</th><th>Significado</th></tr></thead>
+              <tbody>
+                <tr><td>Semente</td><td class="num">0</td><td>Acabou de ser plantada</td></tr>
+                <tr><td>Broto</td><td class="num">1</td><td>As primeiras folhas apareceram</td></tr>
+                <tr><td>Muda</td><td class="num">5</td><td>O hábito está pegando</td></tr>
+                <tr><td>Arbusto</td><td class="num">12</td><td>Já faz parte da rotina</td></tr>
+                <tr><td>Árvore</td><td class="num">25</td><td>Raízes profundas</td></tr>
+                <tr><td>Florida</td><td class="num">50</td><td>Hábito consolidado</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="fluxos">
+          <span class="rotulo">Fluxogramas</span>
+          <h2>Como as peças se encaixam.</h2>
+          <div class="fluxos">
+            <figure><div class="painel"><img src="imagens/diagramas/fluxo-navegacao.png" alt="Fluxograma de navegação entre as telas" loading="lazy" /></div><figcaption><b>Navegação.</b> Da abertura do app até cada tela.</figcaption></figure>
+            <figure><div class="painel"><img src="imagens/diagramas/fluxo-rega.png" alt="Fluxograma do botão Regar" loading="lazy" /></div><figcaption><b>Regar.</b> O que acontece com um toque.</figcaption></figure>
+            <figure><div class="painel"><img src="imagens/diagramas/arquitetura.png" alt="Diagrama da arquitetura em camadas" loading="lazy" /></div><figcaption><b>Arquitetura.</b> Quatro camadas; cada uma só conhece a de baixo.</figcaption></figure>
+            <figure><div class="painel"><img src="imagens/diagramas/ciclo-dados.png" alt="Diagrama de sequência do ciclo de dados" loading="lazy" /></div><figcaption><b>Ciclo dos dados.</b> Carregar ao abrir, salvar a cada mudança.</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="identidade">
+          <span class="rotulo">Identidade visual</span>
+          <h2>Um viveiro de bolso.</h2>
+          <p class="lead">Verde-escuro de raiz, verde de clorofila para agir e um único ponto de pólen para chamar atenção. Títulos em Bricolage Grotesque, texto em Figtree.</p>
+          <div class="painel" style="padding: 0; overflow: hidden"><img src="imagens/identidade/paleta.png" alt="Paleta de cores do Brota" loading="lazy" /></div>
+          <div class="painel" style="padding: 0; overflow: hidden"><img src="imagens/identidade/tipografia.png" alt="Tipografia do Brota" loading="lazy" /></div>
+        </section>
+
+        <section id="dev">
+          <span class="rotulo">Para desenvolvedores</span>
+          <h2>Rodar, testar, publicar.</h2>
+          <div class="duas">
+            <pre><span class="c"># instalar e rodar</span>
+<span class="k">npm</span> install
+<span class="k">npm</span> run dev
+
+<span class="c"># build + teste ponta a ponta</span>
+<span class="k">npm</span> run build
+<span class="k">npm</span> run testar
+
+<span class="c"># Android (abre o Android Studio)</span>
+<span class="k">npm</span> run android</pre>
+            <pre>src/
+├─ app/          <span class="c">rotas e abas</span>
+├─ paginas/      <span class="c">uma pasta por tela</span>
+├─ componentes/  <span class="c">peças reutilizáveis</span>
+├─ contexto/     <span class="c">useReducer + useEffect</span>
+├─ hooks/        <span class="c">useJardim, useInfoPlanta</span>
+├─ servicos/     <span class="c">Capacitor Preferences</span>
+├─ utilitarios/  <span class="c">regras puras</span>
+├─ constantes/   <span class="c">estágios, cores, ícones</span>
+├─ tipos/        <span class="c">TypeScript</span>
+└─ tema/         <span class="c">tokens e estilos</span></pre>
+          </div>
+          <p class="lead">Documentação completa no repositório: <a href="https://github.com/lucasgabrielno/trabalho-terca-feira/blob/main/docs/ARQUITETURA.md">Arquitetura</a>, <a href="https://github.com/lucasgabrielno/trabalho-terca-feira/blob/main/docs/DESENVOLVIMENTO.md">Desenvolvimento</a>, <a href="https://github.com/lucasgabrielno/trabalho-terca-feira/blob/main/docs/IDENTIDADE_VISUAL.md">Identidade visual</a> e <a href="https://github.com/lucasgabrielno/trabalho-terca-feira/blob/main/docs/GUIA_DO_USUARIO.md">Guia do usuário</a>.</p>
+        </section>
+
+        <section id="duvidas">
+          <span class="rotulo">Dúvidas</span>
+          <h2>Perguntas frequentes.</h2>
+          <div>
+            <details><summary>Reguei sem querer. Como desfaço?</summary><p>Toque de novo no botão REGADO, no Jardim ou no Detalhe. A rega de hoje é removida.</p></details>
+            <details><summary>Esqueci de regar ontem. Posso marcar depois?</summary><p>Não. Só dá para regar hoje. A planta fica com sede, mas não perde o tamanho: regue hoje e ela se recupera.</p></details>
+            <details><summary>Mudei os dias de um hábito. Perco o histórico?</summary><p>Não. As regas ficam; a sequência é recalculada com os dias novos.</p></details>
+            <details><summary>Meus dados vão para algum servidor?</summary><p>Não. Ficam só no aparelho (no navegador, no localStorage; no Android, no SharedPreferences). Use Ajustes › Copiar backup para guardar uma cópia.</p></details>
+            <details><summary>Dá para instalar no celular?</summary><p>Sim. Abra o app no navegador do celular e use "Adicionar à tela inicial", ou gere o APK Android com <code>npm run android</code>.</p></details>
+            <details><summary>Como começo do zero depois de explorar o exemplo?</summary><p>Ajustes › Apagar todos os dados. O app volta para as boas-vindas.</p></details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div>
+        <span>Brota 1.0 · Ionic + React + Capacitor</span>
+        <span><a href="../">Abrir o app</a> · <a href="https://github.com/lucasgabrielno/trabalho-terca-feira">GitHub</a></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var galeria = document.getElementById('galeria');
+        function mover(direcao) {
+          var item = galeria.querySelector('figure');
+          var passo = item ? item.getBoundingClientRect().width + 18 : 240;
+          galeria.scrollBy({ left: direcao * passo, behavior: 'smooth' });
+        }
+        document.getElementById('anterior').addEventListener('click', function () { mover(-1); });
+        document.getElementById('proxima').addEventListener('click', function () { mover(1); });
+        galeria.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
+        });
+      })();
+    </script>
+  </body>
+</html>
